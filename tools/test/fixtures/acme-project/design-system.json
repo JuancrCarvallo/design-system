@@ -1,0 +1,10 @@
+{
+  "project": "Acme",
+  "publish": { "repo": "acme/acme-design-system", "branch": "main", "path": "site" },
+  "guidelines": {
+    "sources": [
+      { "repo": "acme/acme-web", "paths": ["src/styles", "src/components"], "lastSync": "4f2c9a1e0b7d" }
+    ],
+    "designSystem": null
+  }
+}

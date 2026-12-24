@@ -1,0 +1,11 @@
+{
+  "color": {
+    "$type": "color",
+    "text": {
+      "default": { "$value": "{color.white}", "$description": "Body text on dark surfaces" }
+    },
+    "surface": {
+      "default": { "$value": "{color.gray.900}", "$description": "Page background" }
+    }
+  }
+}

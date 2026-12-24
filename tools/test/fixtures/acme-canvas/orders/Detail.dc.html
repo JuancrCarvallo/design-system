@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order detail</title>
+<script src="../support.js"></script>
+<link rel="stylesheet" href="/acme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0;background:#f6f7f9}</style>
+</helmet>
+<div class="page">
+  <dc-import name="TopBar" section="Order detail" user="{{user}}" hint-size="100%,64px"></dc-import>
+  <main class="main">
+    <a class="back" href="/Home.dc.html">Back to orders</a>
+    <h1 class="h1">Order {{orderId}}</h1>
+    <table class="lines">
+      <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
+      <tbody>
+        <sc-for list="{{lines}}" as="l" hint-placeholder-count="3"><tr><td>{{l.item}}</td><td>{{l.qty}}</td><td>{{l.price}}</td></tr></sc-for>
+      </tbody>
+    </table>
+    <svg width="120" height="24" viewBox="0 0 120 24" aria-hidden="true"><defs><linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect class="progress" width="{{progressWidth}}" height="24" rx="12" fill="url(#bar)"/></svg>
+    <label class="field">Note <input class="note" type="text" value="{{note}}" onInput="{{setNote}}" placeholder="Add a note"></label>
+    <p class="echo">Note: {{note}}</p>
+    <div class="actions"><a class="btn danger" href="/ConfirmModal.dc.html">Cancel order</a></div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"orderId":{"editor":"text","default":"A-1042"},"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    return {
+      user: { name: 'Ada Park', initials: 'AP', alerts: 0 },
+      orderId: this.props.orderId ?? 'A-0000',
+      lines: [
+        { item: 'Paper cups, 12 oz', qty: 4, price: '$48.00' },
+        { item: 'Oat milk, case', qty: 2, price: '$56.00' },
+        { item: 'Napkins', qty: 8, price: '$80.00' }
+      ],
+      progressWidth: 80,
+      note: st.note || '',
+      setNote: (e) => this.setState({ note: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>

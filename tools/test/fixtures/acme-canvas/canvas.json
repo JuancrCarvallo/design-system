@@ -1,0 +1,21 @@
+{
+  "v": 3,
+  "title": "Acme — orders",
+  "launch": { "view": "canvas" },
+  "pages": [
+    { "id": "p-orders", "name": "Orders" },
+    { "id": "p-parts", "name": "Parts" }
+  ],
+  "boards": {
+    "Home.dc.html": { "x": 0, "y": 0, "w": 1280, "h": 860, "title": "Orders · Home", "page": "p-orders", "expand": "fill", "is_interactive": true },
+    "orders/Detail.dc.html": { "x": 1400, "y": 0, "w": 1280, "h": 860, "title": "Orders · Order detail", "page": "p-orders", "expand": "fill", "is_interactive": true },
+    "ConfirmModal.dc.html": { "x": 2800, "y": 0, "w": 640, "h": 420, "title": "Orders · Cancel order", "page": "p-orders", "is_interactive": true },
+    "TopBar.dc.html": { "x": 0, "y": 1000, "w": 1280, "h": 64, "title": "Part · Top bar", "page": "p-parts" },
+    "../outside.dc.html": { "x": 0, "y": 2000, "w": 100, "h": 100 }
+  },
+  "order": ["Home.dc.html", "orders/Detail.dc.html", "ConfirmModal.dc.html", "TopBar.dc.html", "../outside.dc.html"],
+  "notes": {
+    "n1": { "text": "Fictional Acme order flow used by the build tests.", "x": 0, "y": -200, "w": 400 }
+  },
+  "designSystems": []
+}

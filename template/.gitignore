@@ -1,0 +1,18 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+
+# Personal Claude Code settings (the shared ones live in .claude/settings.json)
+.claude/settings.local.json
+
+# Obsidian's own state, if guidelines/ is opened as a vault
+.obsidian/
+
+# Never commit secrets
+.env
+.env.*
+
+# Logs and local tooling
+*.log
+node_modules/

@@ -1,0 +1,11 @@
+<button
+  class="acme-button"
+  [class.acme-button--secondary]="variant === 'secondary'"
+  [class.acme-button--ghost]="variant === 'ghost'"
+  [class.is-loading]="loading()"
+  [disabled]="disabled"
+  [attr.aria-busy]="loading()"
+  type="button"
+>
+  <ng-content></ng-content>
+</button>

@@ -1,0 +1,14 @@
+@use 'spacing' as *;
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.page {
+  max-width: map-get($layout, page-max);
+  padding: $space-4 $space-6;
+}

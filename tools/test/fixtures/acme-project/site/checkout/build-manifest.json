@@ -1,0 +1,50 @@
+{
+  "id": "checkout",
+  "title": "Acme — checkout flow",
+  "entry": "Cart",
+  "pluginVersion": "0.1.0",
+  "screens": [
+    {
+      "path": "Cart.dc.html",
+      "name": "Cart",
+      "title": "Cart",
+      "page": null,
+      "kind": "screen",
+      "html": "Cart.html",
+      "imports": ["Button", "TextField"],
+      "size": { "w": 1280, "h": 860 }
+    },
+    {
+      "path": "Payment.dc.html",
+      "name": "Payment",
+      "title": "Payment details",
+      "page": "Checkout",
+      "kind": "screen",
+      "html": "Payment.html",
+      "imports": ["TextField", "Button"],
+      "size": { "w": 1280, "h": 960 }
+    },
+    {
+      "path": "flows/Order summary.dc.html",
+      "name": "flows-Order summary",
+      "title": "Order summary",
+      "page": "Checkout",
+      "kind": "screen",
+      "html": "flows-Order summary.html",
+      "imports": ["button"],
+      "size": { "w": 1280, "h": 860 }
+    },
+    {
+      "path": "Button.dc.html",
+      "name": "Button",
+      "title": "Button",
+      "page": null,
+      "kind": "component",
+      "html": "Button.html",
+      "imports": [],
+      "size": { "w": 320, "h": 120 }
+    }
+  ],
+  "missingAssets": [],
+  "warnings": []
+}

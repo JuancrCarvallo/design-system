@@ -1,0 +1,27 @@
+{
+  "name": "design-system-plugin-tools",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Tools behind the design-system Claude Code plugin's skills. Bundled into dist/ on release.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "bundle": "node scripts/bundle.mjs",
+    "bundle:check": "node scripts/bundle.mjs --check",
+    "test": "node scripts/run-tests.mjs"
+  },
+  "dependencies": {
+    "@vue/compiler-sfc": "3.5.48",
+    "domhandler": "^5.0.3",
+    "htmlparser2": "10.1.0",
+    "postcss": "8.5.35",
+    "postcss-scss": "4.0.9",
+    "postcss-value-parser": "4.2.0",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "designs": [
+    {
+      "id": "checkout",
+      "title": "Acme — checkout flow",
+      "canvas": "https://canvas.example.com/acme/checkout",
+      "group": "Web app",
+      "status": "published",
+      "entry": "Cart",
+      "lastVersion": "v12",
+      "builtWith": "0.1.0",
+      "lastPublished": "2027-01-15"
+    },
+    {
+      "id": "onboarding",
+      "title": "Acme — onboarding",
+      "canvas": "https://canvas.example.com/acme/onboarding",
+      "group": "Mobile app",
+      "status": "published",
+      "entry": "Welcome",
+      "lastVersion": "v3",
+      "builtWith": "0.1.0",
+      "lastPublished": "2027-01-10"
+    },
+    {
+      "id": "settings",
+      "title": "Acme — settings",
+      "canvas": "https://canvas.example.com/acme/settings",
+      "group": "Web app",
+      "status": "draft",
+      "entry": "Account",
+      "lastVersion": null,
+      "builtWith": null,
+      "lastPublished": null
+    }
+  ]
+}

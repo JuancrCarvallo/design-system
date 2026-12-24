@@ -1,0 +1,8 @@
+{
+  "project": "__PROJECT__",
+  "publish": { "repo": "__OWNER__/__REPO__", "branch": "main", "path": "site" },
+  "guidelines": {
+    "sources": [],
+    "designSystem": null
+  }
+}

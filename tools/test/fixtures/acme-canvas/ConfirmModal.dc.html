@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cancel order</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="acme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0;background:#ffffff}</style>
+</helmet>
+<div class="backdrop" data-mounted="{{mounted}}">
+  <div class="modal" role="dialog" aria-labelledby="confirm-title">
+    <sc-if value="{{asking}}" hint-placeholder-val="{{true}}">
+      <h2 id="confirm-title" class="modal-title">Cancel order {{orderId}}?</h2>
+      <p>The customer is told by email. This cannot be undone.</p>
+      <div class="actions">
+        <a class="btn" href="orders/Detail.dc.html">Keep order</a>
+        <button type="button" class="btn danger" onClick="{{confirm}}">Cancel order</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+      <h2 class="modal-title">Order cancelled</h2>
+      <a class="btn" href="Home.dc.html">Back to orders</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":640,"height":420}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.setState({ mounted: true });
+  }
+  renderVals() {
+    const st = this.state || {};
+    return {
+      orderId: 'A-1042',
+      asking: !st.cancelled,
+      done: !!st.cancelled,
+      mounted: !!st.mounted,
+      confirm: () => this.setState({ cancelled: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

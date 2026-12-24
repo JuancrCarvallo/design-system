@@ -1,0 +1,18 @@
+// Acme spacing scale and layout values.
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-6: 24px;
+$space-8: 32px;
+
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+);
+
+$layout: (
+  gutter: $space-4,
+  page-max: 1200px,
+);

@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "design-system": {
+      "source": { "source": "github", "repo": "__PLUGIN_REPO__" }
+    }
+  },
+  "enabledPlugins": {
+    "design-system@design-system": true
+  }
+}

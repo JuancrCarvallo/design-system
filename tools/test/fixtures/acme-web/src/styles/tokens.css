@@ -1,0 +1,45 @@
+/* Acme design tokens: palette first, then the roles that use it. */
+:root {
+  --color-ocean-100: #d9ecf7;
+  --color-ocean-500: #1f7fb6;
+  --color-ocean-700: #155a82;
+  --color-sand-50: #fbf8f3;
+  --color-sand-900: #1e1b16;
+  --color-ink-600: #4a4f57;
+  --color-white: #ffffff;
+  --color-red-600: rgb(200, 50, 60);
+  --color-green-600: hsl(140, 51%, 37%);
+  --color-amber-500: #e3a008;
+
+  --color-primary: var(--color-ocean-500);
+  --color-primary-hover: var(--color-ocean-700);
+  --color-surface: var(--color-white);
+  --color-text: var(--color-sand-900);
+  --color-text-muted: var(--color-ink-600);
+  --color-danger: #c8323c;
+  --color-success: var(--color-green-600);
+  --color-warning: var(--color-amber-500);
+  --color-border: rgb(30 27 22 / 0.12);
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Menlo", monospace;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --line-height-body: 1.5;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-card: 0 1px 3px 0 rgb(30 27 22 / 0.12);
+  --duration-fast: 150ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --z-modal: 100;
+}
+
+[data-theme="dark"] {
+  --color-surface: var(--color-sand-900);
+  --color-text: var(--color-sand-50);
+  --color-text-muted: #a3a9b3;
+}

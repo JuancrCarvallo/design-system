@@ -1,0 +1,30 @@
+{
+  "id": "onboarding",
+  "title": "Acme — onboarding",
+  "entry": "Welcome",
+  "pluginVersion": "0.1.0",
+  "screens": [
+    {
+      "path": "Welcome.dc.html",
+      "name": "Welcome",
+      "title": "Welcome",
+      "page": null,
+      "kind": "screen",
+      "html": "Welcome.html",
+      "imports": ["text-field", "BUTTON"],
+      "size": { "w": 390, "h": 844 }
+    },
+    {
+      "path": "Profile.dc.html",
+      "name": "Profile",
+      "title": "Your profile",
+      "page": "Setup",
+      "kind": "screen",
+      "html": "Profile.html",
+      "imports": ["TextField"],
+      "size": { "w": 390, "h": 844 }
+    }
+  ],
+  "missingAssets": [],
+  "warnings": []
+}

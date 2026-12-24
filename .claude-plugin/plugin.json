@@ -1,0 +1,23 @@
+{
+  "name": "design-system",
+  "displayName": "Design system",
+  "version": "0.1.0",
+  "description": "Gives each product a design repo: turns its code into Design Tokens 2025.10 guidelines and component notes for Claude Design, publishes saved canvases as static pages, and lists every design and screen that already exists. Each skill runs from one sentence.",
+  "author": {
+    "name": "design-system maintainers",
+    "url": "https://github.com/JuancrCarvallo/design-system"
+  },
+  "homepage": "https://github.com/JuancrCarvallo/design-system#readme",
+  "repository": "https://github.com/JuancrCarvallo/design-system",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "dtcg",
+    "claude-design",
+    "guidelines",
+    "components",
+    "canvas",
+    "publish",
+    "inventory"
+  ]
+}

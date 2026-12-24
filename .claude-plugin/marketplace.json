@@ -1,0 +1,17 @@
+{
+  "name": "design-system",
+  "description": "The design-system plugin: guidelines from code, published canvases and a general index of designs, one repo per product.",
+  "owner": {
+    "name": "design-system maintainers",
+    "url": "https://github.com/JuancrCarvallo/design-system"
+  },
+  "plugins": [
+    {
+      "name": "design-system",
+      "source": "./",
+      "description": "Set up a design repo per product, sync its guidelines and components from code into Claude Design, publish canvases as pages and list what already exists.",
+      "category": "design",
+      "tags": ["design-system", "design-tokens", "claude-design"]
+    }
+  ]
+}

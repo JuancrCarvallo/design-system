@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order card</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="acme.css">
+</head>
+<body>
+<x-dc>
+<div class="card">
+  <div class="card-top">
+    <a class="card-id" href="orders/Detail.dc.html">{{order.id}}</a>
+    <dc-import name="Badge" tone="{{order.tone}}" label="{{order.status}}" hint-size="72px,22px"></dc-import>
+  </div>
+  <div class="card-customer">{{order.customer}}</div>
+  <div class="card-foot">
+    <span class="total">{{order.total}}</span>
+    <a class="more" href="{{detailHref}}">Details</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"order":{"editor":null,"default":{"id":"A-0000","customer":"Sample customer","total":"$0.00","status":"Open","tone":"warn"}},"$preview":{"width":360,"height":150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const order = this.props.order || {};
+    return { order, detailHref: 'orders/Detail.dc.html?order=' + encodeURIComponent(order.id || '') };
+  }
+}
+</script>
+</body>
+</html>

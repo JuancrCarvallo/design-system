@@ -1,0 +1,14 @@
+{
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": { "$value": "{color.blue.600}", "$description": "Primary buttons and links" }
+    },
+    "text": {
+      "default": { "$value": "{color.gray.900}", "$description": "Body text" }
+    },
+    "feedback": {
+      "error": { "$value": "{color.red.600}", "$description": "Error messages and badges" }
+    }
+  }
+}

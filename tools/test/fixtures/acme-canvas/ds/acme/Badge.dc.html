@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Badge</title>
+<script src="../../support.js"></script>
+<link rel="stylesheet" href="badge.css">
+</head>
+<body>
+<x-dc>
+<span class="{{cls}}">{{label}}</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone":{"editor":"enum","options":["ok","warn"],"default":"ok"},"label":{"editor":"text","default":"Status"},"$preview":{"width":80,"height":22}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cls: 'badge badge-' + (this.props.tone || 'ok'), label: this.props.label };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orders</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="acme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0;background:#f6f7f9}</style>
+</helmet>
+<div class="page">
+  <dc-import name="TopBar" user="{{user}}" section="Orders" hint-size="100%,64px"></dc-import>
+  <main class="main">
+    <header class="head">
+      <div>
+        <h1 class="h1">{{greeting}}</h1>
+        <p class="sub">You have {{openCount}} open orders.</p>
+      </div>
+      <img class="hero" src="/_blob/feedfacecafebeef0123456789abcdef" alt="">
+    </header>
+    <div class="filters" role="tablist">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+        <button type="button" role="tab" class="{{f.cls}}" aria-selected="{{f.selected}}" data-filter="{{f.id}}" onClick="{{f.pick}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{hasOrders}}" hint-placeholder-val="{{true}}">
+      <div class="grid">
+        <sc-for list="{{orders}}" as="o" hint-placeholder-count="3">
+          <div class="cell" data-row="{{ $index }}"><dc-import name="OrderCard" order="{{o}}" hint-size="100%,140px"></dc-import></div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{noOrders}}" hint-placeholder-val="{{false}}">
+      <p class="empty">No orders match this filter.</p>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"filter":{"editor":"enum","options":["all","open","shipped"],"default":"all"},"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ORDERS = [
+      { id: 'A-1042', customer: 'Northwind Cafe', total: '$184.00', status: 'Open', tone: 'warn' },
+      { id: 'A-1043', customer: 'Blue Heron Books', total: '$62.50', status: 'Shipped', tone: 'ok' },
+      { id: 'A-1044', customer: 'Juniper Florist', total: '$310.20', status: 'Open', tone: 'warn' }
+    ];
+    const st = this.state || {};
+    const filter = st.filter || this.props.filter || 'all';
+    const orders = ORDERS.filter((o) => filter === 'all' || o.status.toLowerCase() === filter);
+    const filters = [['all', 'All'], ['open', 'Open'], ['shipped', 'Shipped']].map(([id, label]) => ({
+      id, label,
+      selected: filter === id ? 'true' : 'false',
+      cls: 'pill' + (filter === id ? ' on' : ''),
+      pick: () => this.setState({ filter: id })
+    }));
+    return {
+      user: { name: 'Ada Park', initials: 'AP', alerts: 2 },
+      greeting: 'Good morning, Ada',
+      openCount: ORDERS.filter((o) => o.status === 'Open').length,
+      filters,
+      orders,
+      hasOrders: orders.length > 0,
+      noOrders: orders.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>
